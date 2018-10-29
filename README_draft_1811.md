@@ -2,6 +2,8 @@
 
 [![Travis CI](https://travis-ci.org/intel/multus-cni.svg?branch=master)](https://travis-ci.org/intel/multus-cni/builds)[![Go Report Card](https://goreportcard.com/badge/github.com/intel/multus-cni)](https://goreportcard.com/report/github.com/intel/multus-cni)
 
+<XXX: add ToC>
+
 ## What is multus-cni?
 
 * _Multus_ is a latin word for &quot;Multi&quot;
@@ -47,26 +49,33 @@ See [QUICKSTART.md](https://github.com/intel/multus-cni/blob/master/doc/quicksta
 ## How to use multus-cni?
 
 1. (Prerequisite)
+  XXX: TBD
 1. (Install multus)
    - copy multus binary
    - use daemonset
+  XXX: TBD
 1. add/modify conf file in /etc/cni/net.d/
   (XXX: need to add about delegate/defaultnet/clusternet)
+  XXX: TBD
 1. Setup CRDs (daemonset automatically does
     - NetworkAttachmentDefinition
     - ClusterRole
     - ClusterRoleBinding
+  XXX: TBD
 1. Create network attachment definition
     - net-attach-def with config
     - net-attach-def with config file name in /etc/cni/multus.d
     - thick plugin case (need to write now?)
+  XXX: TBD
 1. Run pod with network annotation
     - text annotation
     - text annotation with additional info (ifname)
     - json annotation
     - json annotation with additional info (ifname)
+  XXX: TBD
 1. Verifying pod network
 
+  XXX: TBD
 1. Run `ifconfig` command in Pod:
 
 ```
@@ -126,7 +135,7 @@ north     Link encap:Ethernet  HWaddr BE:F2:48:42:83:12
 ## Miscellaneous config
 
 ### Default Network Readiness Indicator
-<TBD>
+<XXX: TBD>
 
 ### Logging
 
@@ -165,7 +174,7 @@ You may configure the logging level by using the `LogLevel` option in your CNI c
 
 ## Development
 
-See ['doc/development_info.md'](https://github.com/intel/multus-cni/tree/master/doc/development_info.md) for the development information <- <TBD>
+See ['doc/development_info.md'](https://github.com/intel/multus-cni/tree/master/doc/development_info.md) for the development information <- <XXX: TBD>
 
 
 ## Need help
