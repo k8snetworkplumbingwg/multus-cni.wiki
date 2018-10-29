@@ -1,3 +1,9 @@
+![multus-cni Logo](https://github.com/intel/multus-cni/blob/master/doc/images/Multus.png)
+
+[![Travis CI](https://travis-ci.org/intel/multus-cni.svg?branch=master)](https://travis-ci.org/intel/multus-cni/builds)[![Go Report Card](https://goreportcard.com/badge/github.com/intel/multus-cni)](https://goreportcard.com/report/github.com/intel/multus-cni)
+
+<XXX: add ToC>
+
 ## What is multus-cni?
 
 * _Multus_ is a latin word for &quot;Multi&quot;
@@ -11,6 +17,12 @@
 * Multus supports all [reference plugins](https://github.com/containernetworking/plugins) (eg. [Flannel](https://github.com/containernetworking/plugins/tree/master/plugins/meta/flannel), [DHCP](https://github.com/containernetworking/plugins/tree/master/plugins/ipam/dhcp), [Macvlan](https://github.com/containernetworking/plugins/tree/master/plugins/main/macvlan)) that implement the CNI specification and all 3rd party plugins (eg. [Calico](https://github.com/projectcalico/cni-plugin), [Weave](https://github.com/weaveworks/weave), [Cilium](https://github.com/cilium/cilium), [Contiv](https://github.com/contiv/netplugin)). In addition to it, Multus supports [SRIOV](https://github.com/hustcat/sriov-cni), [SRIOV-DPDK](https://github.com/Intel-Corp/sriov-cni), [OVS-DPDK &amp; VPP](https://github.com/intel/vhost-user-net-plugin) workloads in Kubernetes with both cloud native and NFV based applications in Kubernetes
 * The default network gets "eth0" and additional network Pod interface name as “net0”, “net1”,… “netX and so on. Multus also support interface names from the user.
 * Multus is one of the projects in the [Baremetal Container Experience kit](https://networkbuilders.intel.com/network-technologies/container-experience-kits).
+
+## Multi-Homed pod
+
+This is the example pod with multus. The pod has three interface: eth0, net0 and net1. eth0 connects kubernetes cluster network to connect with kubernetes server/services (e.g. kubernetes api-server, kubelets and so on). net0 and net1 are network attachment and connect to other networks with other CNI networks (e.g. vlan/vxlan/ptp).
+
+![multus-pod-image](https://raw.githubusercontent.com/wiki/intel/multus-cni/images/multus.png)
 
 ### Version compatibility
 
@@ -31,32 +43,39 @@ See [QUICKSTART.md](https://github.com/intel/multus-cni/blob/master/doc/quicksta
 **This plugin requires Go 1.8 (or later) to build.**
 
 ```
-##./build
+# ./build
 ```
 
 ## How to use multus-cni?
 
 1. (Prerequisite)
+  XXX: TBD
 1. (Install multus)
    - copy multus binary
    - use daemonset
+  XXX: TBD
 1. add/modify conf file in /etc/cni/net.d/
   (XXX: need to add about delegate/defaultnet/clusternet)
+  XXX: TBD
 1. Setup CRDs (daemonset automatically does
     - NetworkAttachmentDefinition
     - ClusterRole
     - ClusterRoleBinding
+  XXX: TBD
 1. Create network attachment definition
     - net-attach-def with config
     - net-attach-def with config file name in /etc/cni/multus.d
     - thick plugin case (need to write now?)
+  XXX: TBD
 1. Run pod with network annotation
     - text annotation
     - text annotation with additional info (ifname)
     - json annotation
     - json annotation with additional info (ifname)
+  XXX: TBD
 1. Verifying pod network
 
+  XXX: TBD
 1. Run `ifconfig` command in Pod:
 
 ```
