@@ -18,7 +18,7 @@ Current version of multus-cni is '3.1'. v3.0 and above are not compatible with v
 
 ## Quickstart Guide
 
-See [QUICKSTART.md](https://github.com/intel/multus-cni/blob/master/doc/quickstart.md) <-TBD
+See [QUICKSTART.md](https://github.com/intel/multus-cni/blob/master/doc/quickstart.md) <-XXX:TBD
 
 ## How to get?
 
@@ -116,7 +116,7 @@ north     Link encap:Ethernet  HWaddr BE:F2:48:42:83:12
 ## Miscellaneous config
 
 ### Default Network Readiness Indicator
-<TBD>
+<XXX:TBD>
 
 ### Logging
 
@@ -151,11 +151,11 @@ You may configure the logging level by using the `LogLevel` option in your CNI c
 ```
 
 ## multus-cni Configuration Reference
-<TBD>
+<XXX:TBD>
 
 ## Development
 
-See ['doc/development_info.md'](https://github.com/intel/multus-cni/tree/master/doc/development_info.md) for the development information <- <TBD>
+See ['doc/development_info.md'](https://github.com/intel/multus-cni/tree/master/doc/development_info.md) for the development information <- <XXX:TBD>
 
 
 ## Need help
