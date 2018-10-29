@@ -41,7 +41,7 @@ See [QUICKSTART.md](https://github.com/intel/multus-cni/blob/master/doc/quicksta
 **This plugin requires Go 1.8 (or later) to build.**
 
 ```
-##./build
+# ./build
 ```
 
 ## How to use multus-cni?
