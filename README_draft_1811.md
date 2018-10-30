@@ -14,7 +14,7 @@ Multus is one of the projects in the [Baremetal Container Experience kit](https:
 
 ### Multi-Homed pod
 
-In this example we show a pod as configured with Multus and an additional network interface. The pod illustrated has three interface: `eth0`, `net0` and `net1`. `eth0` connects kubernetes cluster network to connect with kubernetes server/services (e.g. kubernetes api-server, kubelets and so on). `net0` and `net1` are additional network attachments and connect to other networks by using [other CNI plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/) (e.g. vlan/vxlan/ptp).
+In this example we show a pod as configured with Multus and an additional network interface. The pod illustrated has three interfaces: `eth0`, `net0` and `net1`. `eth0` connects kubernetes cluster network to connect with kubernetes server/services (e.g. kubernetes api-server, kubelets and so on). `net0` and `net1` are additional network attachments and connect to other networks by using [other CNI plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/) (e.g. vlan/vxlan/ptp).
 
 ![multus-pod-image](https://raw.githubusercontent.com/wiki/intel/multus-cni/images/multus.png)
 
