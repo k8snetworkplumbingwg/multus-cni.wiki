@@ -35,11 +35,12 @@ Please see <TBD> for the details.
 - Get binaries from [release page](https://github.com/intel/multus-cni/releases)
 - Get docker image from [Docker Hub](https://hub.docker.com/r/nfvpe/multus/tags/)
 - Build from source
+  - See [Development](https://github.com/intel/multus-cni/wiki/development)
 
 ## Documentation
-- [How to use](how-to-use.md)
-- [Configuration](configuration.md)
-- [Development multus](development_info.md) TBD
+- [How to use](https://github.com/intel/multus-cni/wiki/how-to-use)
+- [Configuration](https://github.com/intel/multus-cni/wiki/configuration)
+- [Development](https://github.com/intel/multus-cni/wiki/development) TBD
 
 ## Contacts
 
