@@ -40,7 +40,7 @@ Please see <TBD> for the details.
 ## Documentation
 - [How to use](https://github.com/intel/multus-cni/wiki/how-to-use)
 - [Configuration](https://github.com/intel/multus-cni/wiki/configuration)
-- [Development](https://github.com/intel/multus-cni/wiki/development) TBD
+- [Development](https://github.com/intel/multus-cni/wiki/development)
 
 ## Contacts
 
