@@ -29,7 +29,7 @@ We apply these files as such:
 $ cat ./images/{multus-daemonset.yml,flannel-daemonset.yml} | kubectl apply -f -
 ```
 
-Please see <TBD> for the details.
+Please see [How to use](https://github.com/intel/multus-cni/wiki/how-to-use) for the details.
 
 ## How to get?
 - Get binaries from [release page](https://github.com/intel/multus-cni/releases)
