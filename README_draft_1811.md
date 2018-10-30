@@ -32,10 +32,15 @@ $ cat ./images/{multus-daemonset.yml,flannel-daemonset.yml} | kubectl apply -f -
 Please see <TBD> for the details.
 
 ## How to get?
-
 - Get binaries from [release page](https://github.com/intel/multus-cni/releases)
 - Get docker image from [Docker Hub](https://hub.docker.com/r/nfvpe/multus/tags/)
 - Build from source
 
+## Documentation
+- [How to use](how-to-use.md)
+- [Configuration](configuration.md)
+- [Development multus](development_info.md) TBD
+
 ## Contacts
+
 For any questions about Multus CNI, please reach out on github issue or feel free to contact the developer @kural in our [Intel-Corp Slack](https://intel-corp.herokuapp.com/)
