@@ -1,18 +1,82 @@
 ## How to use multus-cni?
 
-1. (Prerequisite)
-  XXX: TBD
-1. (Install multus)
-   - copy multus binary
-   - use daemonset
-  XXX: TBD
-1. add/modify conf file in /etc/cni/net.d/
+### Prerequisite
+
+Kubelet must be configured to run with the CNI network plugin. Edit `/etc/kubernetes/kubelet` file and add `--network-plugin=cni` flags in `KUBELET\_OPTS `as shown below:
+
+```
+KUBELET_OPTS="...
+--network-plugin-dir=/etc/cni/net.d
+--network-plugin=cni
+"
+```
+
+### Install multus
+
+You could copy binary directory or could use daemonset yaml in multus repository.
+
+- copy multus binary
+
+Copy multus binary into CNI binary directory, usually `/opt/cni/bin`.
+
+```
+$ cp multus /opt/cni/bin
+```
+
+- use daemonset
+
+As [Quickstart](https://github.com/intel/multus-cni/wiki/README_draft_1811#quickstart-guide), you could apply as such:
+
+```
+$ cat ./images/{multus-daemonset.yml,flannel-daemonset.yml} | kubectl apply -f -
+```
+
+### Set up conf file in /etc/cni/net.d/
+
+You put CNI config file in `/etc/cni/net.d`. Kubernetes CNI runtime uses the alphabetically first file in the directory.
+
+```
+$ cat >/etc/cni/net.d/30-multus.conf <<EOF
+{
+  "name": "multus-cni-network",
+  "type": "multus",
+  "delegates": [
+    {
+      "type": "flannel",
+      "name": "flannel.1",
+      "delegate": {
+        "isDefaultGateway": true
+      }
+    }
+  ],
+  "kubeconfig": "/etc/cni/net.d/multus.d/multus.kubeconfig"
+}EOF
+```
+
+You should set `"kubeconfig"` in the config file for NetworkAttachmentDefinition(CRD).
+For the detail, please take a look into [Configuration Reference](https://github.com/intel/multus-cni/wiki/configuration)
+
   (XXX: need to add about delegate/defaultnet/clusternet)
-  XXX: TBD
-1. Setup CRDs (daemonset automatically does
-    - NetworkAttachmentDefinition
-    - ClusterRole
-    - ClusterRoleBinding
+
+### Setup CRDs (daemonset automatically does
+
+**Skip this section if you use daemonset to install multus**
+
+In this section, you need to configure following Kubernetes resources for multus:
+
+- NetworkAttachmentDefinition
+- ClusterRole
+- ClusterRoleBinding
+
+#### Create NetworkAttachmentDefiniton 
+
+```
+```
+
+#### Create ClusterRole
+
+#### Create ClusterRole
+
   XXX: TBD
 1. Create network attachment definition
     - net-attach-def with config
