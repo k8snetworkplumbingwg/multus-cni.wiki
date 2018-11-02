@@ -35,7 +35,7 @@ $ cat ./images/{multus-daemonset.yml,flannel-daemonset.yml} | kubectl apply -f -
 
 ### Set up conf file in /etc/cni/net.d/
 
-You put CNI config file in `/etc/cni/net.d`. Kubernetes CNI runtime uses the alphabetically first file in the directory.
+You put CNI config file in `/etc/cni/net.d`. Kubernetes CNI runtime uses the alphabetically first file in the directory. (`"Note1"`, `"Note2"` are just comments, you can remove them at your configuration)
 
 ```
 # Execute following commands at all Kubernetes nodes (i.e. master and minions)
@@ -47,8 +47,8 @@ $ cat >/etc/cni/net.d/30-multus.conf <<EOF
   "readinessindicatorfile": "/var/run/flannel/subnet.env",
   "delegates": [
     {
-      "XXX_note": "This is example, wrote your CNI config in delegates",
-      "XXX_note": "If you use flannel, you also need to run flannel daemonset before!",
+      "Note1": "This is example, wrote your CNI config in delegates",
+      "Note2": "If you use flannel, you also need to run flannel daemonset before!",
       "type": "flannel",
       "name": "flannel.1",
       "delegate": {

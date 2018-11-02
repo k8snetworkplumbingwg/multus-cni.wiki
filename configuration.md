@@ -1,7 +1,7 @@
 ## multus-cni Configuration Reference
 
 Following is the example of multus config file, in `/etc/cni/net.d/`.
-("XXX_Note" is just a comment, so you can ignore at your configuration)
+(`"Note1"` and `"Note2"` are just comments, so you can remove them at your configuration)
 
 ```
 {
@@ -18,10 +18,10 @@ Following is the example of multus config file, in `/etc/cni/net.d/`.
     },    
     "readinessindicatorfile": "",
     
-"XXX_Note1":"NOTE: you can set clusterNetwork+defaultNetworks OR delegates!!",
+"Note1":"NOTE: you can set clusterNetwork+defaultNetworks OR delegates!!",
     "clusterNetwork": "defaultCRD",
     "defaultNetworks": ["sidecarCRD", "flannel"],
-"XXX_Note2":"NOTE: If you use clusterNetwork/defaultNetworks, delegates is ignored",
+"Note2":"NOTE: If you use clusterNetwork/defaultNetworks, delegates is ignored",
     "delegates": [{
         "type": "weave-net",
         "hairpinMode": true
