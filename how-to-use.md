@@ -34,14 +34,19 @@ $ cat ./images/{multus-daemonset.yml,flannel-daemonset.yml} | kubectl apply -f -
 ### Set up conf file in /etc/cni/net.d/
 
 You put CNI config file in `/etc/cni/net.d`. Kubernetes CNI runtime uses the alphabetically first file in the directory.
+XXX mention that you need to do at all nodes
 
 ```
+$ mkdir -p /etc/cni/net.d
 $ cat >/etc/cni/net.d/30-multus.conf <<EOF
 {
   "name": "multus-cni-network",
   "type": "multus",
+  "readinessindicatorfile": "/var/run/flannel/subnet.env",
   "delegates": [
     {
+      "XXX_note": "This is example, wrote your CNI config in delegates",
+      "XXX_note": "If you use flannel, you also need to run flannel daemonset before!",
       "type": "flannel",
       "name": "flannel.1",
       "delegate": {
@@ -50,41 +55,184 @@ $ cat >/etc/cni/net.d/30-multus.conf <<EOF
     }
   ],
   "kubeconfig": "/etc/cni/net.d/multus.d/multus.kubeconfig"
-}EOF
+}
+EOF
 ```
+
+**You can use "clusterNetwork"/"defaultNetworks" instead of "delegates", see []() for the detail**
+
 
 You should set `"kubeconfig"` in the config file for NetworkAttachmentDefinition(CRD).
 For the detail, please take a look into [Configuration Reference](https://github.com/intel/multus-cni/wiki/configuration)
 
-  (XXX: need to add about delegate/defaultnet/clusternet)
+XXX mention that you need to do at all nodes
 
-### Setup CRDs (daemonset automatically does
+#### Create ServiceAccount, ClusterRole and its binding
 
-**Skip this section if you use daemonset to install multus**
+Create resources for multus to access CRD objects as folloiwng command:
+
+```
+$ cat <<EOF | kubectl create -f -
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: multus
+  namespace: kube-system
+---
+kind: ClusterRole
+apiVersion: rbac.authorization.k8s.io/v1beta1
+metadata:
+  name: multus
+rules:
+  - apiGroups: ["k8s.cni.cncf.io"]
+    resources:
+      - '*'
+    verbs:
+      - '*'
+  - apiGroups:
+      - ""
+    resources:
+      - pods
+      - pods/status
+    verbs:
+      - get
+      - update
+---
+kind: ClusterRoleBinding
+apiVersion: rbac.authorization.k8s.io/v1beta1
+metadata:
+  name: multus
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: multus
+subjects:
+- kind: ServiceAccount
+  name: multus
+  namespace: kube-system
+EOF
+```
+
+#### Set up kubeconfig file
+
+Create kubeconfig at master node as following commands:
+
+```
+$ mkdir -p /etc/cni/multus.d
+$ SERVICEACCOUNT_CA=$(kubectl get secrets -n=kube-system -o json | jq -r '.items[]|select(.metadata.annotations."kubernetes.io/service-account.name"=="multus")| .data."ca.crt"')
+$ SERVICEACCOUNT_TOKEN=$(kubectl get secrets -n=kube-system -o json | jq -r '.items[]|select(.metadata.annotations."kubernetes.io/service-account.name"=="multus")| .data.token')
+$ KUBERNETES_SERVICE_PROTO=$(kubectl get all -o json | jq -r .items[0].spec.ports[0].name)
+$ KUBERNETES_SERVICE_HOST=$(kubectl get all -o json | jq -r .items[0].spec.clusterIP)
+$ KUBERNETES_SERVICE_PORT=$(kubectl get all -o json | jq -r .items[0].spec.ports[0].port)
+$ cat > /etc/cni/net.d/multus.d/multus.kubeconfig <<EOF
+# Kubeconfig file for Multus CNI plugin.
+apiVersion: v1
+kind: Config
+clusters:
+- name: local
+  cluster:
+    server: ${KUBERNETES_SERVICE_PROTOCOL:-https}://${KUBERNETES_SERVICE_HOST}:${KUBERNETES_SERVICE_PORT}
+    certificate-authority-data: ${SERVICEACCOUNT_CA}
+users:
+- name: multus
+  user:
+    token: "${SERVICEACCOUNT_TOKEN}"
+contexts:
+- name: multus-context
+  context:
+    cluster: local
+    user: multus
+current-context: multus-context
+EOF
+```
+
+Copy `/etc/cni/net.d/multus.d/multus.kubeconfig` into other kubernetes nodes
+
+```
+$ scp /etc/cni/net.d/multus.d/multus.kubeconfig ...
+```
+
+### Setup CRDs (daemonset automatically does)
+
+**If you use daemonset to install multus, skip this section and go to "Create network attachment"**
 
 In this section, you need to configure following Kubernetes resources for multus:
 
 - NetworkAttachmentDefinition
+- ServiceAccount
 - ClusterRole
 - ClusterRoleBinding
 
 #### Create NetworkAttachmentDefiniton 
 
+Create CRD definition in kubernetes as following command at master node:
+
 ```
+cat <<EOF | kubectl create -f -
+apiVersion: apiextensions.k8s.io/v1beta1
+kind: CustomResourceDefinition
+metadata:
+  name: network-attachment-definitions.k8s.cni.cncf.io
+spec:
+  group: k8s.cni.cncf.io
+  version: v1
+  scope: Namespaced
+  names:
+    plural: network-attachment-definitions
+    singular: network-attachment-definition
+    kind: NetworkAttachmentDefinition
+    shortNames:
+    - net-attach-def
+  validation:
+    openAPIV3Schema:
+      properties:
+        spec:
+          properties:
+            config:
+                 type: string
+EOF
 ```
 
-#### Create ClusterRole
+### Create network attachment definition
 
-#### Create ClusterRole
+#### NetworkAttachmentDefinition with json CNI config:
 
-  XXX: TBD
-1. Create network attachment definition
+```
+cat <<EOF | kubectl create -f -
+apiVersion: "k8s.cni.cncf.io/v1"
+kind: NetworkAttachmentDefinition
+metadata:
+  name: macvlan-conf-1
+spec:
+  config: '{
+            "cniVersion": "0.3.0",
+            "type": "macvlan",
+            "master": "eth1",
+            "mode": "bridge",
+            "ipam": {
+                "type": "host-local",
+                "ranges": [
+                    [ {
+		         "subnet": "10.10.0.0/16",
+                         "rangeStart": "10.10.1.20",
+                         "rangeEnd": "10.10.3.50",
+                         "gateway": "10.10.0.254"
+                    } ]
+                ]
+            }
+        }'
+EOF
+```
+
     - net-attach-def with config
     - net-attach-def with config file name in /etc/cni/multus.d
     - thick plugin case (need to write now?)
-  XXX: TBD
-1. Run pod with network annotation
-    - text annotation
+
+### Run pod with network annotation
+#### text annotation
+```
+```
+
     - text annotation with additional info (ifname)
     - json annotation
     - json annotation with additional info (ifname)
