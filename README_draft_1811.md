@@ -46,6 +46,7 @@ This will configure your systems to be ready to use Multus CNI, but, to get star
 - [How to use](https://github.com/intel/multus-cni/wiki/how-to-use)
 - [Configuration](https://github.com/intel/multus-cni/wiki/configuration)
 - [Development](https://github.com/intel/multus-cni/wiki/development)
+- [Submit Issue](https://github.com/intel/multus-cni/wiki/Submit-Issue)
 
 ## Contact Us
 
