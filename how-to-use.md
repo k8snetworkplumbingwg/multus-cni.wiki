@@ -20,6 +20,7 @@ You could copy binary directory or could use daemonset yaml in multus repository
 Copy multus binary into CNI binary directory, usually `/opt/cni/bin`.
 
 ```
+# Execute following commands at all Kubernetes nodes (i.e. master and minions)
 $ cp multus /opt/cni/bin
 ```
 
@@ -28,15 +29,16 @@ $ cp multus /opt/cni/bin
 As [Quickstart](https://github.com/intel/multus-cni/wiki/README_draft_1811#quickstart-guide), you could apply as such:
 
 ```
+# Execute following command at Kubernetes master
 $ cat ./images/{multus-daemonset.yml,flannel-daemonset.yml} | kubectl apply -f -
 ```
 
 ### Set up conf file in /etc/cni/net.d/
 
 You put CNI config file in `/etc/cni/net.d`. Kubernetes CNI runtime uses the alphabetically first file in the directory.
-XXX mention that you need to do at all nodes
 
 ```
+# Execute following commands at all Kubernetes nodes (i.e. master and minions)
 $ mkdir -p /etc/cni/net.d
 $ cat >/etc/cni/net.d/30-multus.conf <<EOF
 {
@@ -59,19 +61,22 @@ $ cat >/etc/cni/net.d/30-multus.conf <<EOF
 EOF
 ```
 
-**You can use "clusterNetwork"/"defaultNetworks" instead of "delegates", see []() for the detail**
-
-
-You should set `"kubeconfig"` in the config file for NetworkAttachmentDefinition(CRD).
 For the detail, please take a look into [Configuration Reference](https://github.com/intel/multus-cni/wiki/configuration)
 
-XXX mention that you need to do at all nodes
+**You can use "clusterNetwork"/"defaultNetworks" instead of "delegates", see []() for the detail**
+
+As above config, you need to set `"kubeconfig"` in the config file for NetworkAttachmentDefinition(CRD).
+
+##### Which network will be used for "Pod IP"?
+
+In case of "delegates", the first delegates network will be used for "Pod IP". Otherwise, "clusterNetwork" will be used for "Pod IP".
 
 #### Create ServiceAccount, ClusterRole and its binding
 
 Create resources for multus to access CRD objects as folloiwng command:
 
 ```
+# Execute following commands at Kubernetes master
 $ cat <<EOF | kubectl create -f -
 apiVersion: v1
 kind: ServiceAccount
@@ -118,6 +123,7 @@ EOF
 Create kubeconfig at master node as following commands:
 
 ```
+# Execute following command at Kubernetes master
 $ mkdir -p /etc/cni/multus.d
 $ SERVICEACCOUNT_CA=$(kubectl get secrets -n=kube-system -o json | jq -r '.items[]|select(.metadata.annotations."kubernetes.io/service-account.name"=="multus")| .data."ca.crt"')
 $ SERVICEACCOUNT_TOKEN=$(kubectl get secrets -n=kube-system -o json | jq -r '.items[]|select(.metadata.annotations."kubernetes.io/service-account.name"=="multus")| .data.token' | base64 -d )
@@ -146,7 +152,7 @@ current-context: multus-context
 EOF
 ```
 
-Copy `/etc/cni/net.d/multus.d/multus.kubeconfig` into other kubernetes nodes
+Copy `/etc/cni/net.d/multus.d/multus.kubeconfig` into other Kubernetes nodes
 **Note: Recommend to exec 'chmod 600 /etc/cni/net.d/multus.d/multus.kubeconfig' to keep secure**
 
 ```
@@ -157,9 +163,10 @@ $ scp /etc/cni/net.d/multus.d/multus.kubeconfig ...
 
 **If you use daemonset to install multus, skip this section and go to "Create network attachment"**
 
-Create CRD definition in kubernetes as following command at master node:
+Create CRD definition in Kubernetes as following command at master node:
 
 ```
+# Execute following command at Kubernetes master
 $ cat <<EOF | kubectl create -f -
 apiVersion: apiextensions.k8s.io/v1beta1
 kind: CustomResourceDefinition
@@ -190,6 +197,7 @@ EOF
 #### NetworkAttachmentDefinition with json CNI config:
 
 ```
+# Execute following command at Kubernetes master
 $ cat <<EOF | kubectl create -f -
 apiVersion: "k8s.cni.cncf.io/v1"
 kind: NetworkAttachmentDefinition
@@ -221,13 +229,17 @@ EOF
 If NetworkAttachmentDefinition has no spec, multus find a file in '/etc/cni/multus/net.d', with same name in 'name' field.
 
 ```
+# Execute following command at Kubernetes master
 $ cat <<EOF | kubectl create -f -
 apiVersion: "k8s.cni.cncf.io/v1"
 kind: NetworkAttachmentDefinition
 metadata:
   name: macvlan-conf-2
 EOF
+```
 
+```
+# Execute following commands at all Kubernetes nodes (i.e. master and minions)
 $ cat <<EOF > /etc/cni/multus/net.d/macvlan2.conf
 {
   "cniVersion": "0.3.0",
@@ -254,6 +266,7 @@ $ cat <<EOF > /etc/cni/multus/net.d/macvlan2.conf
 #### Lauch pod with text annotation
 
 ```
+# Execute following command at Kubernetes master
 $ cat <<EOF | kubectl create -f -
 apiVersion: v1
 kind: Pod
@@ -275,6 +288,7 @@ EOF
 You can also specify interface name as adding `@<ifname>`.
 
 ```
+# Execute following command at Kubernetes master
 $ cat <<EOF | kubectl create -f -
 apiVersion: v1
 kind: Pod
@@ -294,6 +308,7 @@ EOF
 #### Lauch pod with json annotation
 
 ```
+# Execute following command at Kubernetes master
 $ cat <<EOF | kubectl create -f -
 apiVersion: v1
 kind: Pod
@@ -318,6 +333,7 @@ EOF
 You can also specify interface name as adding `"interfaceRequest": "<ifname>"`.
 
 ```
+# Execute following command at Kubernetes master
 $ cat <<EOF | kubectl create -f -
 apiVersion: v1
 kind: Pod
@@ -342,6 +358,7 @@ EOF
 Following the example of `ip -d address` output of above pod, "pod-case-04":
 
 ```
+# Execute following command at Kubernetes master
 $ kubectl exec -it pod-case-04 -- ip -d address
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00 promiscuity 0 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535
