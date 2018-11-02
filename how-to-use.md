@@ -196,6 +196,8 @@ EOF
 
 #### NetworkAttachmentDefinition with json CNI config:
 
+Following command creates NetworkAttachmentDefinition. CNI config is in `config:` field.
+
 ```
 # Execute following command at Kubernetes master
 $ cat <<EOF | kubectl create -f -
@@ -226,7 +228,7 @@ EOF
 
 #### NetworkAttachmentDefinition with CNI config file:
 
-If NetworkAttachmentDefinition has no spec, multus find a file in '/etc/cni/multus/net.d', with same name in 'name' field.
+If NetworkAttachmentDefinition has no spec, multus find a file in defaultConfDir ('/etc/cni/multus/net.d', with same name in the 'name' field of CNI config.
 
 ```
 # Execute following command at Kubernetes master
