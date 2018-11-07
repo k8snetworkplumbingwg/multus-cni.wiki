@@ -215,7 +215,7 @@ spec:
                 "type": "host-local",
                 "ranges": [
                     [ {
-		         "subnet": "10.10.0.0/16",
+                         "subnet": "10.10.0.0/16",
                          "rangeStart": "10.10.1.20",
                          "rangeEnd": "10.10.3.50",
                          "gateway": "10.10.0.254"
@@ -285,7 +285,7 @@ spec:
 EOF
 ```
 
-#### Lauch pod with text annotation with ifname
+#### Lauch pod with text annotation with interface name
 
 You can also specify interface name as adding `@<ifname>`.
 
@@ -330,7 +330,7 @@ spec:
 EOF
 ```
 
-#### Lauch pod with json annotation
+#### Lauch pod with json annotation with interface
 
 You can also specify interface name as adding `"interfaceRequest": "<ifname>"`.
 
@@ -355,6 +355,7 @@ spec:
     - /sbin/init
 EOF
 ```
+
 ### Verifying pod network
 
 Following the example of `ip -d address` output of above pod, "pod-case-04":
